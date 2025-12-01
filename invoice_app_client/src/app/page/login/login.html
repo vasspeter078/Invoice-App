@@ -1,0 +1,22 @@
+<div style="display:flex; flex-direction: column; justify-self: center;">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column;">
+
+  <label>Username</label>
+  <input type="text" formControlName="username" style="width: 200px; margin-bottom: 20px;">
+
+  <label>Password</label>
+  <input type="password" formControlName="password" style="width: 200px; margin-bottom: 50px;">
+
+  @if (this.captchaRequired) {
+    <re-captcha
+      formControlName="captchaToken"
+      [siteKey]="siteKey"
+      (resolved)="onCaptchaResolved($event)">
+    </re-captcha>
+  }
+
+  <button type="submit" [disabled]="loginForm.invalid" style="width: 100px; margin-bottom: 20px;">Login</button>
+</form>
+
+<button routerLink="/register" style="width: 100px;">Register</button>
+</div>

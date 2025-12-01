@@ -1,0 +1,16 @@
+<header style="display: flex; height: 100px; background-color: bisque;">
+    <div>
+        <img src="novin_favicon.jpg" width="100"/>
+    </div>
+    <div style="display: flex; align-self: end; justify-content: end;">
+        @if (authService.isAuthenticated()) {
+            <app-nav></app-nav>
+        }
+    </div>
+</header>
+<main style="min-height: 1000px; background-image: url('novin_background.png');">
+    <router-outlet></router-outlet>
+</main>
+<footer style="display: flex; justify-content: center; align-items: center; height: 200px; background-color: bisque;">
+    <div>© 2025 Invoice App</div>
+</footer>

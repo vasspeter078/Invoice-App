@@ -1,0 +1,21 @@
+<div style="display: flex; flex-direction: column; justify-self: center;">
+  <form style="display: flex; flex-direction: column;">
+    <label>Id:</label>
+    <input type="text" [value]="user?.id" style="width: 200px; margin-bottom: 20px;" readonly> 
+
+    <label>Name:</label>
+    <input type="text" [value]="user?.name" style="width: 200px; margin-bottom: 20px;" readonly> 
+
+    <label>Username:</label>
+    <input type="text" [value]="user?.username" style="width: 200px; margin-bottom: 20px;" readonly>
+
+    <label>Entry date:</label>
+    <input type="date" [value]="user?.entryDate | date:'yyyy-MM-dd'" style="width: 200px; margin-bottom: 20px;" readonly>
+
+    <label>Roles:</label>
+
+    @for (role of user?.roles; track role.id) {
+      <div>{{role.name}}</div>
+    }
+  </form>
+</div>

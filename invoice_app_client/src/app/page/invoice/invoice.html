@@ -1,0 +1,25 @@
+<div style="display: flex; flex-direction: column; justify-self: center;">
+  <form style="display: flex; flex-direction: column;">
+    <label>Id:</label>
+    <input type="text" [value]="invoice?.id" style="width: 200px; margin-bottom: 20px;" readonly> 
+
+    <label>Customer Name:</label>
+    <input type="text" [value]="invoice?.customerName" style="width: 200px; margin-bottom: 20px;" readonly> 
+
+    <label>Issue date:</label>
+    <input type="date" [value]="invoice?.issueDate | date:'yyyy-MM-dd'" style="width: 200px; margin-bottom: 20px;" readonly>
+
+    <label>Due date:</label>
+    <input type="date" [value]="invoice?.dueDate | date:'yyyy-MM-dd'" style="width: 200px; margin-bottom: 20px;" readonly>
+
+    <label>Item name:</label>
+    <input type="text" [value]="invoice?.itemName" style="width: 200px; margin-bottom: 20px;" readonly>
+
+    <label>Comment:</label>
+    <input type="text" [value]="invoice?.comment" style="width: 200px; margin-bottom: 20px;" readonly>
+
+    <label>Price:</label>
+    <input type="number" [value]="invoice?.price" style="width: 200px; margin-bottom: 50px;" readonly>
+  </form>
+  <button routerLink="/invoices" style="width: 100px;">Back</button>
+</div>

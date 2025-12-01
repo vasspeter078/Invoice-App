@@ -1,0 +1,24 @@
+<div style="display: flex; flex-direction: column; justify-self: center;">
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column;">
+
+    <label>Name</label>
+    <input type="text" formControlName="name" style="width: 200px; margin-bottom: 20px;"> 
+
+    <label>Username</label>
+    <input type="text" formControlName="username" style="width: 200px; margin-bottom: 20px;">
+
+    <label>Password</label>
+    <input type="password" formControlName="password" style="width: 200px; margin-bottom: 20px;">
+
+    <label>Role</label>
+    <select formControlName="role" style="width: 200px; margin-bottom: 50px;">
+      <option value="USER">User</option>
+      <option value="ACCOUNTANT">Accountant</option>
+      <option value="ADMIN">Admin</option>
+    </select>
+
+    <button type="submit" [disabled]="registerForm.invalid" style="width: 100px; margin-bottom: 20px;">Register</button>
+  </form>
+  <button routerLink="/login" style="width: 100px;">Back</button>
+</div>
+

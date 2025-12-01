@@ -1,0 +1,7 @@
+@for (invoice of invoices; track invoice.id) {
+    <div style="border: 2px solid black; margin: 20px; cursor: pointer;" (click)="viewInvoice(invoice.id)">
+        <div>Id: {{invoice.id}}</div>
+        <div>Customer Name: {{invoice.customerName}}</div>
+        <div>Price: {{invoice.price}} $</div>
+    </div>
+}

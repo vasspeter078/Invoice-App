@@ -1,0 +1,25 @@
+@for (user of users; track user.id) {
+    <div style="display:flex; border: 2px solid black; margin: 20px; cursor: pointer;">
+        <div style="width:500px;">
+            <div>Id: {{user.id}}</div>
+            <div>Name: {{user.name}}</div>
+            <div>Roles: </div>
+            @for (role of user.roles; track role.id) {
+                <div>{{role.name}}</div>
+            }
+        </div>
+        <div style="width:500px;">
+            <form [formGroup]="changeRoleOnUserForm" (ngSubmit)="onSubmit(user.id)">
+                <select formControlName="roles" multiple>
+                    <option value="USER">User</option>
+                    <option value="ACCOUNTANT">Accountant</option>
+                    <option value="ADMIN">Admin</option>
+                </select>
+                <button type="submit" style="margin-left: 20px; margin-bottom: 50px;">Change Role</button>
+            </form>
+        </div>
+        <div>
+            <button (click)="deleteUser(user.id)" style="margin-top: 80px;">Delete</button>
+        </div>
+    </div>
+}

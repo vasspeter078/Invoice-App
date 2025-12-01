@@ -1,0 +1,25 @@
+<div style="display: flex; flex-direction: column; justify-self: center;">
+  <form [formGroup]="createInvoiceForm" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column;">
+
+    <label>Customer Name</label>
+    <input type="text" formControlName="customerName" style="width: 200px; margin-bottom: 20px;"> 
+
+    <label>Issue Date</label>
+    <input type="date" formControlName="issueDate" style="width: 200px; margin-bottom: 20px;">
+
+    <label>Due Date</label>
+    <input type="date" formControlName="dueDate" style="width: 200px; margin-bottom: 20px;">
+
+    <label>Item Name</label>
+    <input type="text" formControlName="itemName" style="width: 200px; margin-bottom: 20px;">
+
+    <label>Comment</label>
+    <input type="text" formControlName="comment" style="width: 200px; margin-bottom: 20px;">
+
+    <label>Price</label>
+    <input type="number" formControlName="price"style="width: 200px; margin-bottom: 50px;">
+
+    <button type="submit" [disabled]="createInvoiceForm.invalid" style="width: 100px; margin-bottom: 50px;">Create</button>
+  </form>
+  <button routerLink="/invoices" style="width: 100px;">Back</button>
+</div>

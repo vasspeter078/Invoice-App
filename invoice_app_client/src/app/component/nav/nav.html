@@ -1,0 +1,12 @@
+<nav style="display: flex; align-items: end;">
+    <div style="display: flex; justify-content: end; align-items: end;">
+        @if (this.isAdmin()) {
+            <button routerLink="/administration" style="margin-left:30px; margin-bottom: 30px; background-color: bisque;">Administration</button>
+        }
+        <button routerLink="/invoices" style="margin-left:30px; margin-bottom: 30px; background-color: bisque;">Invoices</button>
+        @if (this.isAdmin() || this.isAccountant()) {
+            <button routerLink="/create-invoice" style="margin-left:30px; margin-bottom: 30px; background-color: bisque;">Create Invoice</button>
+        }
+        <button routerLink="/login" (click)="logout()" style="margin-left:30px; margin-bottom: 30px; background-color: rgb(235, 235, 235);">Logout</button>
+    </div>
+</nav>
