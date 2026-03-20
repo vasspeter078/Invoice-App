@@ -1,21 +1,37 @@
-<div style="display: flex; flex-direction: column; justify-self: center;">
-  <form style="display: flex; flex-direction: column;">
-    <label>Id:</label>
-    <input type="text" [value]="user?.id" style="width: 200px; margin-bottom: 20px;" readonly> 
-
-    <label>Name:</label>
-    <input type="text" [value]="user?.name" style="width: 200px; margin-bottom: 20px;" readonly> 
-
-    <label>Username:</label>
-    <input type="text" [value]="user?.username" style="width: 200px; margin-bottom: 20px;" readonly>
-
-    <label>Entry date:</label>
-    <input type="date" [value]="user?.entryDate | date:'yyyy-MM-dd'" style="width: 200px; margin-bottom: 20px;" readonly>
-
-    <label>Roles:</label>
-
-    @for (role of user?.roles; track role.id) {
-      <div>{{role.name}}</div>
-    }
-  </form>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6 col-lg-5">
+      <div class="card">
+        <div class="card-header card-header-bisque py-3">
+          <h5 class="mb-0"><i class="bi bi-person-circle me-2"></i>My Profile</h5>
+        </div>
+        <div class="card-body p-4">
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-muted small">ID</label>
+            <input type="text" [value]="user?.id" class="form-control" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-muted small">Name</label>
+            <input type="text" [value]="user?.name" class="form-control" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-muted small">Username</label>
+            <input type="text" [value]="user?.username" class="form-control" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-muted small">Entry Date</label>
+            <input type="date" [value]="user?.entryDate | date:'yyyy-MM-dd'" class="form-control" readonly>
+          </div>
+          <div class="mb-2">
+            <label class="form-label fw-semibold text-muted small">Roles</label>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              @for (role of user?.roles; track role.id) {
+                <span class="badge badge-bisque badge-role">{{ role.name }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

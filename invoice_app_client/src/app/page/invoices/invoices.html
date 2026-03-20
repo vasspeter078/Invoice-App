@@ -1,7 +1,32 @@
-@for (invoice of invoices; track invoice.id) {
-    <div style="border: 2px solid black; margin: 20px; cursor: pointer;" (click)="viewInvoice(invoice.id)">
-        <div>Id: {{invoice.id}}</div>
-        <div>Customer Name: {{invoice.customerName}}</div>
-        <div>Price: {{invoice.price}} $</div>
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0 fw-bold"><i class="bi bi-file-text me-2 text-warning-emphasis"></i>Invoices</h4>
+  </div>
+
+  @if (invoices.length === 0) {
+    <div class="text-center py-5 text-muted">
+      <i class="bi bi-inbox display-4 d-block mb-3"></i>
+      <p>No invoices found.</p>
     </div>
-}
+  }
+
+  <div class="row g-3">
+    @for (invoice of invoices; track invoice.id) {
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card invoice-card h-100" (click)="viewInvoice(invoice.id)">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="text-muted small">#{{ invoice.id }}</span>
+              <span class="badge bg-success">Active</span>
+            </div>
+            <h6 class="card-title fw-bold mb-1">{{ invoice.customerName }}</h6>
+            <p class="card-text text-warning-emphasis fw-bold fs-5 mb-0">{{ invoice.price | number:'1.2-2' }} $</p>
+          </div>
+          <div class="card-footer bg-transparent border-0 pt-0">
+            <small class="text-muted"><i class="bi bi-arrow-right-circle me-1"></i>View details</small>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

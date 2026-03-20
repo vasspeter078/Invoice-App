@@ -1,16 +1,19 @@
-<header style="display: flex; height: 100px; background-color: bisque;">
-    <div>
-        <img src="novin_favicon.jpg" width="100"/>
-    </div>
-    <div style="display: flex; align-self: end; justify-content: end;">
-        @if (authService.isAuthenticated()) {
-            <app-nav></app-nav>
-        }
-    </div>
-</header>
-<main style="min-height: 1000px; background-image: url('novin_background.png');">
-    <router-outlet></router-outlet>
+<nav class="navbar navbar-expand-lg navbar-bisque shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+      <img src="novin_favicon.jpg" width="36" height="36" alt="Logo">
+      <span class="fw-bold">Invoice App</span>
+    </a>
+    @if (authService.isAuthenticated()) {
+      <app-nav></app-nav>
+    }
+  </div>
+</nav>
+
+<main class="page-wrapper">
+  <router-outlet></router-outlet>
 </main>
-<footer style="display: flex; justify-content: center; align-items: center; height: 200px; background-color: bisque;">
-    <div>© 2025 Invoice App</div>
+
+<footer class="navbar-bisque text-center py-3 mt-auto">
+  <small>© 2025 Invoice App</small>
 </footer>

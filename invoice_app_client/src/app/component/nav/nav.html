@@ -1,12 +1,21 @@
-<nav style="display: flex; align-items: end;">
-    <div style="display: flex; justify-content: end; align-items: end;">
-        @if (this.isAdmin()) {
-            <button routerLink="/administration" style="margin-left:30px; margin-bottom: 30px; background-color: bisque;">Administration</button>
-        }
-        <button routerLink="/invoices" style="margin-left:30px; margin-bottom: 30px; background-color: bisque;">Invoices</button>
-        @if (this.isAdmin() || this.isAccountant()) {
-            <button routerLink="/create-invoice" style="margin-left:30px; margin-bottom: 30px; background-color: bisque;">Create Invoice</button>
-        }
-        <button routerLink="/login" (click)="logout()" style="margin-left:30px; margin-bottom: 30px; background-color: rgb(235, 235, 235);">Logout</button>
-    </div>
-</nav>
+<div class="d-flex align-items-center gap-2">
+  @if (this.isAdmin()) {
+    <a routerLink="/administration" routerLinkActive="active" class="btn btn-outline-bisque btn-sm">
+      <i class="bi bi-people me-1"></i>Administration
+    </a>
+  }
+  <a routerLink="/invoices" routerLinkActive="active" class="btn btn-outline-bisque btn-sm">
+    <i class="bi bi-file-text me-1"></i>Invoices
+  </a>
+  @if (this.isAdmin() || this.isAccountant()) {
+    <a routerLink="/create-invoice" routerLinkActive="active" class="btn btn-outline-bisque btn-sm">
+      <i class="bi bi-plus-circle me-1"></i>Create Invoice
+    </a>
+  }
+  <a [routerLink]="['/home', authService.getUserId()]" routerLinkActive="active" class="btn btn-outline-bisque btn-sm">
+    <i class="bi bi-person-circle me-1"></i>Profile
+  </a>
+  <button routerLink="/login" (click)="logout()" class="btn btn-bisque btn-sm ms-2">
+    <i class="bi bi-box-arrow-right me-1"></i>Logout
+  </button>
+</div>

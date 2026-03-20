@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
 })
 export class Nav {
 
-  constructor(private authService: AuthenticationService) {}
+  constructor(public authService: AuthenticationService) {}
 
   isUser(): boolean {
     return this.authService.isUser();

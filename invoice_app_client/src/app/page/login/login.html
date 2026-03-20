@@ -1,22 +1,42 @@
-<div style="display:flex; flex-direction: column; justify-self: center;">
-  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column;">
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-8 col-md-5 col-lg-4">
+      <div class="card">
+        <div class="card-header card-header-bisque text-center py-3">
+          <h5 class="mb-0"><i class="bi bi-box-arrow-in-right me-2"></i>Login</h5>
+        </div>
+        <div class="card-body p-4">
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Username</label>
+              <input type="text" formControlName="username" class="form-control" placeholder="Enter username">
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Password</label>
+              <input type="password" formControlName="password" class="form-control" placeholder="Enter password">
+            </div>
 
-  <label>Username</label>
-  <input type="text" formControlName="username" style="width: 200px; margin-bottom: 20px;">
+            @if (this.captchaRequired) {
+              <div class="mb-3">
+                <re-captcha
+                  formControlName="captchaToken"
+                  [siteKey]="siteKey"
+                  (resolved)="onCaptchaResolved($event)">
+                </re-captcha>
+              </div>
+            }
 
-  <label>Password</label>
-  <input type="password" formControlName="password" style="width: 200px; margin-bottom: 50px;">
-
-  @if (this.captchaRequired) {
-    <re-captcha
-      formControlName="captchaToken"
-      [siteKey]="siteKey"
-      (resolved)="onCaptchaResolved($event)">
-    </re-captcha>
-  }
-
-  <button type="submit" [disabled]="loginForm.invalid" style="width: 100px; margin-bottom: 20px;">Login</button>
-</form>
-
-<button routerLink="/register" style="width: 100px;">Register</button>
+            <button type="submit" [disabled]="loginForm.invalid" class="btn btn-bisque w-100 mb-3">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Login
+            </button>
+          </form>
+          <hr>
+          <div class="text-center">
+            <span class="text-muted small">Don't have an account? </span>
+            <a routerLink="/register" class="small fw-semibold">Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

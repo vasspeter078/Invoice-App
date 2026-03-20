@@ -1,0 +1,36 @@
+services:
+
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: invoice_app
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build: ./invoice_app_server
+    environment:
+      DB_URL: jdbc:mysql://db:3306/invoice_app
+      DB_USERNAME: root
+      DB_PASSWORD: root
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  client:
+    build: ./invoice_app_client
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+
+volumes:
+  db_data:

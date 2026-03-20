@@ -18,7 +18,9 @@ export class Administration {
 
   constructor(private userService: UserService, private formBuilder: FormBuilder) {
       this.changeRoleOnUserForm = this.formBuilder.group({
-        roles: []
+        USER: [false],
+        ACCOUNTANT: [false],
+        ADMIN: [false]
     });
   }
 
@@ -39,7 +41,10 @@ export class Administration {
   onSubmit(id: number) {
     if (this.changeRoleOnUserForm.valid) {
       const formValue = this.changeRoleOnUserForm.value;
-      this.userService.changeRoleOnUser(id, formValue.roles).subscribe({
+      const roles = Object.entries(formValue)
+        .filter(([_, checked]) => checked)
+        .map(([role]) => role);
+      this.userService.changeRoleOnUser(id, roles).subscribe({
         next: () => {
           location.reload();
         }

@@ -7,7 +7,7 @@ import { Observable, tap } from 'rxjs';
   providedIn: 'root'
 })
 export class AuthenticationService {
-  private apiUrl = 'http://localhost:8080/api';
+  private apiUrl = '/api';
 
   constructor(private http: HttpClient) {}
 
@@ -25,7 +25,7 @@ export class AuthenticationService {
       .pipe(
         tap(res => {
           localStorage.setItem('jwt', res.jwt);
-          console.log(res.jwt);
+          localStorage.setItem('userId', res.id);
         })
       );
   }
@@ -36,6 +36,10 @@ export class AuthenticationService {
 
   getToken(): string | null {
     return localStorage.getItem('jwt');
+  }
+
+  getUserId(): string | null {
+    return localStorage.getItem('userId');
   }
 
   getRoles(): string[] {
@@ -65,6 +69,7 @@ export class AuthenticationService {
 
   logout(): void {
     localStorage.removeItem('jwt');
+    localStorage.removeItem('userId');
   }
 }
 

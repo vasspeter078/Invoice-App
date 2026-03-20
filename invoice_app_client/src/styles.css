@@ -1,1 +1,127 @@
 /* You can add global styles to this file, and also import other style files */
+
+:root {
+  --bisque: #ffe4c4;
+  --bisque-dark: #f5c98a;
+  --bisque-text: #5a3e1b;
+}
+
+body {
+  color: #333;
+}
+
+/* Navbar */
+.navbar-bisque {
+  background-color: var(--bisque);
+}
+
+.navbar-bisque .navbar-brand,
+.navbar-bisque .nav-link {
+  color: var(--bisque-text) !important;
+}
+
+.btn-bisque {
+  background-color: var(--bisque);
+  border-color: var(--bisque-dark);
+  color: var(--bisque-text);
+}
+
+.btn-bisque:hover {
+  background-color: var(--bisque-dark);
+  border-color: var(--bisque-dark);
+  color: var(--bisque-text);
+}
+
+.btn-outline-bisque {
+  border-color: var(--bisque-text);
+  color: var(--bisque-text);
+  background-color: transparent;
+}
+
+.btn-outline-bisque:hover {
+  background-color: var(--bisque);
+  color: var(--bisque-text);
+}
+
+/* Card headers */
+.card-header-bisque {
+  background-color: var(--bisque);
+  color: var(--bisque-text);
+}
+
+/* Badge */
+.badge-bisque {
+  background-color: var(--bisque-dark) !important;
+  color: var(--bisque-text) !important;
+}
+
+/* Page background */
+.page-wrapper {
+  min-height: calc(100vh - 160px);
+  padding: 2rem 0;
+  background-image: url('/novin_background.png');
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+  font-weight: 600;
+}
+
+.form-control, .form-select {
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  padding: 0.5rem 0.75rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--bisque-dark);
+  box-shadow: 0 0 0 0.2rem rgba(245, 201, 138, 0.35);
+}
+
+.form-control[readonly] {
+  background-color: #f8f9fa;
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.invoice-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+
+.invoice-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.badge-role {
+  font-size: 0.75rem;
+  padding: 0.35em 0.65em;
+}
+
+.navbar-brand img {
+  border-radius: 6px;
+}
+
+select[multiple] option {
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 2px;
+}
+
+select[multiple] option:checked {
+  background-color: var(--bisque-dark);
+  color: var(--bisque-text);
+}

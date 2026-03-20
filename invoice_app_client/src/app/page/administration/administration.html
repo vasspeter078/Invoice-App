@@ -1,25 +1,59 @@
-@for (user of users; track user.id) {
-    <div style="display:flex; border: 2px solid black; margin: 20px; cursor: pointer;">
-        <div style="width:500px;">
-            <div>Id: {{user.id}}</div>
-            <div>Name: {{user.name}}</div>
-            <div>Roles: </div>
-            @for (role of user.roles; track role.id) {
-                <div>{{role.name}}</div>
-            }
-        </div>
-        <div style="width:500px;">
-            <form [formGroup]="changeRoleOnUserForm" (ngSubmit)="onSubmit(user.id)">
-                <select formControlName="roles" multiple>
-                    <option value="USER">User</option>
-                    <option value="ACCOUNTANT">Accountant</option>
-                    <option value="ADMIN">Admin</option>
-                </select>
-                <button type="submit" style="margin-left: 20px; margin-bottom: 50px;">Change Role</button>
-            </form>
-        </div>
-        <div>
-            <button (click)="deleteUser(user.id)" style="margin-top: 80px;">Delete</button>
-        </div>
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0 fw-bold"><i class="bi bi-people me-2 text-primary"></i>User Administration</h4>
+    <span class="badge bg-secondary">{{ users.length }} users</span>
+  </div>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4">ID</th>
+            <th>Name</th>
+            <th>Roles</th>
+            <th>Change Role</th>
+            <th class="text-end pe-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users; track user.id) {
+            <tr>
+              <td class="ps-4 text-muted small">#{{ user.id }}</td>
+              <td class="fw-semibold">{{ user.name }}</td>
+              <td>
+                <div class="d-flex flex-wrap gap-1">
+                  @for (role of user.roles; track role.id) {
+                    <span class="badge badge-bisque badge-role">{{ role.name }}</span>
+                  }
+                </div>
+              </td>
+              <td>
+                <form [formGroup]="changeRoleOnUserForm" (ngSubmit)="onSubmit(user.id)" class="d-flex align-items-center gap-2">
+                  <div class="btn-group" role="group">
+                    <input type="checkbox" class="btn-check" formControlName="USER" [id]="'role-user-' + user.id" autocomplete="off">
+                    <label class="btn btn-outline-secondary btn-sm" [for]="'role-user-' + user.id">User</label>
+
+                    <input type="checkbox" class="btn-check" formControlName="ACCOUNTANT" [id]="'role-accountant-' + user.id" autocomplete="off">
+                    <label class="btn btn-outline-secondary btn-sm" [for]="'role-accountant-' + user.id">Accountant</label>
+
+                    <input type="checkbox" class="btn-check" formControlName="ADMIN" [id]="'role-admin-' + user.id" autocomplete="off">
+                    <label class="btn btn-outline-secondary btn-sm" [for]="'role-admin-' + user.id">Admin</label>
+                  </div>
+                  <button type="submit" class="btn btn-bisque btn-sm">
+                    <i class="bi bi-check me-1"></i>Apply
+                  </button>
+                </form>
+              </td>
+              <td class="text-end pe-4">
+                <button (click)="deleteUser(user.id)" class="btn btn-outline-danger btn-sm">
+                  <i class="bi bi-trash me-1"></i>Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
     </div>
-}
+  </div>
+</div>

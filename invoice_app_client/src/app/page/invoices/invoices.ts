@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
 import { InvoiceDto } from '../../core/dto/invoice-dto';
 import { InvoiceService } from '../../core/invoice_service/invoice-service';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-invoices',
-  imports: [],
+  imports: [DecimalPipe],
   templateUrl: './invoices.html',
   styleUrl: './invoices.css'
 })

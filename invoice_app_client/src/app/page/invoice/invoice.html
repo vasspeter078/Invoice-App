@@ -1,25 +1,48 @@
-<div style="display: flex; flex-direction: column; justify-self: center;">
-  <form style="display: flex; flex-direction: column;">
-    <label>Id:</label>
-    <input type="text" [value]="invoice?.id" style="width: 200px; margin-bottom: 20px;" readonly> 
-
-    <label>Customer Name:</label>
-    <input type="text" [value]="invoice?.customerName" style="width: 200px; margin-bottom: 20px;" readonly> 
-
-    <label>Issue date:</label>
-    <input type="date" [value]="invoice?.issueDate | date:'yyyy-MM-dd'" style="width: 200px; margin-bottom: 20px;" readonly>
-
-    <label>Due date:</label>
-    <input type="date" [value]="invoice?.dueDate | date:'yyyy-MM-dd'" style="width: 200px; margin-bottom: 20px;" readonly>
-
-    <label>Item name:</label>
-    <input type="text" [value]="invoice?.itemName" style="width: 200px; margin-bottom: 20px;" readonly>
-
-    <label>Comment:</label>
-    <input type="text" [value]="invoice?.comment" style="width: 200px; margin-bottom: 20px;" readonly>
-
-    <label>Price:</label>
-    <input type="number" [value]="invoice?.price" style="width: 200px; margin-bottom: 50px;" readonly>
-  </form>
-  <button routerLink="/invoices" style="width: 100px;">Back</button>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-6">
+      <div class="card">
+        <div class="card-header card-header-bisque py-3 d-flex justify-content-between align-items-center">
+          <h5 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>Invoice Details</h5>
+          <span class="badge badge-bisque">#{{ invoice?.id }}</span>
+        </div>
+        <div class="card-body p-4">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label fw-semibold text-muted small">Customer Name</label>
+              <input type="text" [value]="invoice?.customerName" class="form-control" readonly>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-semibold text-muted small">Issue Date</label>
+              <input type="date" [value]="invoice?.issueDate | date:'yyyy-MM-dd'" class="form-control" readonly>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-semibold text-muted small">Due Date</label>
+              <input type="date" [value]="invoice?.dueDate | date:'yyyy-MM-dd'" class="form-control" readonly>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold text-muted small">Item Name</label>
+              <input type="text" [value]="invoice?.itemName" class="form-control" readonly>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold text-muted small">Comment</label>
+              <input type="text" [value]="invoice?.comment" class="form-control" readonly>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold text-muted small">Price</label>
+              <div class="input-group">
+                <input type="number" [value]="invoice?.price" class="form-control" readonly>
+                <span class="input-group-text">$</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 px-4 pb-4">
+          <a routerLink="/invoices" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Back to Invoices
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
